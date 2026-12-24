@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Shedloop</title>
+  <rect x="48" y="48" width="928" height="928" rx="150" fill="#d9cdb0"/>
+  <rect x="84" y="84" width="856" height="856" rx="118" fill="#191715"/>
+  <g fill="none" stroke-width="78" stroke-linecap="butt">
+    <path d="M270 440C270 900 690 930 690 700C690 610 610 560 512 560" stroke="#e08a4f"/>
+    <path d="M754 440C754 900 334 930 334 700C334 610 414 560 512 560" stroke="#191715" stroke-width="118"/>
+    <path d="M754 440C754 900 334 930 334 700C334 610 414 560 514 560" stroke="#e08a4f"/>
+  </g>
+  <g fill="#efe7d3"><path d="M206 262h128v196H206zM690 262h128v196H690z"/><path d="M244 160h52v102h-52zM728 160h52v102h-52z"/></g>
+  <g fill="#191715"><path d="M206 318h128v24H206zM206 374h128v24H206zM690 318h128v24H690zM690 374h128v24H690z"/></g>
+  <circle cx="512" cy="310" r="80" fill="#a99f8d"/><circle cx="512" cy="310" r="60" fill="#ff4a3d"/><path d="M512 250l44 18-22 22h-44l-22-22z" fill="#ffb3a6"/>
+</svg>

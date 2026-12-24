@@ -1,0 +1,26 @@
+node_modules/
+target/
+dist/
+/release/
+.fixtures/
+.downloads/
+.internal/
+.keys/
+.dev-keys/
+src-tauri/gen/schemas/
+# Made by scripts/model.mjs
+src-tauri/assets/model/
+test-results/
+playwright-report/
+__pycache__/
+*.log
+*.key
+*.pem
+*.pfx
+.env*
+*.db
+*.db-*
+*.sqlite
+.DS_Store
+.claude/
+.impeccable/

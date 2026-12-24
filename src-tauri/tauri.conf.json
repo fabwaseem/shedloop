@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Shedloop",
+  "version": "0.1.0",
+  "identifier": "app.shedloop.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1445",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Shedloop",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 940,
+        "minHeight": 600,
+        "decorations": false,
+        "center": true,
+        "backgroundColor": "#191715",
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'none'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self'",
+        "img-src": "'self' data: blob:",
+        "connect-src": "ipc: http://ipc.localhost"
+      },
+      "devCsp": null,
+      "freezePrototype": false
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Waseem Anjum",
+    "homepage": "https://fabwaseem.com/",
+    "license": "AGPL-3.0-only",
+    "copyright": "Copyright © 2026 Waseem Anjum",
+    "category": "Music",
+    "shortDescription": "Music practice with stem separation",
+    "longDescription": "Learn songs by ear: separate the parts, slow them down, loop the hard bars.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "installer.nsh"
+      }
+    },
+    "resources": {
+      "assets/model/spleeter-4stems.onnx": "model/spleeter-4stems.onnx",
+      "../LICENSE": "licences/LICENSE.txt",
+      "../THIRD-PARTY-NOTICES.txt": "licences/THIRD-PARTY-NOTICES.txt",
+      "assets/licences/onnxruntime-notices.txt": "licences/onnxruntime-notices.txt"
+    },
+    "licenseFile": "../LICENSE"
+  }
+}

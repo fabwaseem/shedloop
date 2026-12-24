@@ -1,0 +1,366 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Copyright (C) 2026 Waseem Anjum
+ */
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/red-hat-text/wght.css";
+@import "@fontsource-variable/red-hat-mono/wght.css";
+
+@custom-variant dark (&:where([data-theme="dark"] *));
+
+/* Blonde: a cream amp in daylight. */
+:root {
+  color-scheme: light;
+  --tolex: #dccfb2;
+  --tolex-deep: #cdbe9c;
+  --plate: #ece3cb;
+  --well: #f8f2e2;
+  --piping: #fbf6e8;
+  --piping-shade: #a3916b;
+  --edge: #c4b48f;
+  --edge-strong: #7d6d4e;
+  --ink: #271d14;
+  --dim: #5b4d39;
+  --brass: #795516;
+  --brass-wash: #dcc793;
+  --on-brass: #fdf8ea;
+  --ruby: #c5281f;
+  --ruby-ink: #a21d16;
+  --hover: rgb(39 29 20 / 0.07);
+  --press: rgb(39 29 20 / 0.14);
+  --grille: #351618;
+  --grille-deep: #280f11;
+  --thread: rgb(255 228 190 / 0.055);
+  --float: 0 1px 2px rgb(50 30 10 / 0.2), 0 14px 34px -8px rgb(50 30 10 / 0.4);
+  --grain: 0.16;
+}
+
+/* Black panel: the same amp at night. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --tolex: #191715;
+  --tolex-deep: #110f0e;
+  --plate: #24211e;
+  --well: #141210;
+  --piping: #d9cdb0;
+  --piping-shade: #050404;
+  --edge: #3b3630;
+  --edge-strong: #857a68;
+  --ink: #efe7d3;
+  --dim: #b3a892;
+  --brass: #d6a855;
+  --brass-wash: #453820;
+  --on-brass: #1a1307;
+  --ruby: #ff4a3d;
+  --ruby-ink: #ff8a7d;
+  --hover: rgb(239 231 211 / 0.07);
+  --press: rgb(239 231 211 / 0.13);
+  --grille: #100f0d;
+  --grille-deep: #0a0908;
+  --thread: rgb(255 236 200 / 0.035);
+  --float: 0 1px 2px rgb(0 0 0 / 0.6), 0 16px 38px -6px rgb(0 0 0 / 0.75);
+  --grain: 0.3;
+}
+
+/* Sound is drawn on dark cloth in both finishes, so these never change. */
+:root {
+  --voice: #f0b9a0;
+  --drums: #e6d38a;
+  --bass: #9fc6a4;
+  --other: #a9bfdd;
+  --chalk: #efe7d3;
+  --chalk-dim: #b9ad97;
+  --tape: #e2d6b4;
+  --tape-ink: #2a2118;
+  --cable-0: #e08a4f;
+  --cable-1: #6fb9ae;
+  --cable-2: #e4d9bd;
+  --cable-3: #b0bd68;
+  --cable-4: #83a9dc;
+  --cable-5: #dd8d97;
+  --lamp: #ff4a3d;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-tolex: var(--tolex);
+  --color-deep: var(--tolex-deep);
+  --color-plate: var(--plate);
+  --color-well: var(--well);
+  --color-piping: var(--piping);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-brass: var(--brass);
+  --color-brass-wash: var(--brass-wash);
+  --color-on-brass: var(--on-brass);
+  --color-ruby: var(--ruby);
+  --color-ruby-ink: var(--ruby-ink);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-grille: var(--grille);
+  --color-chalk: var(--chalk);
+  --color-chalk-dim: var(--chalk-dim);
+  --color-tape: var(--tape);
+  --color-tape-ink: var(--tape-ink);
+  --font-sans: "Red Hat Text Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono Variable", ui-monospace, Consolas, monospace;
+  --radius-ctl: 3px;
+  --radius-float: 6px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 15px;
+  --text-lg: 20px;
+  --font-weight-semibold: 650;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    /* Unlike hidden, clip cannot be scrolled by moving the focus. */
+    overflow: clip;
+  }
+  body {
+    background: var(--tolex);
+    color: var(--ink);
+    font: 13px / 18px var(--font-sans);
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+  button,
+  [role="menuitem"] {
+    cursor: default;
+  }
+  input,
+  textarea,
+  .readable {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  ::selection {
+    background: var(--brass);
+    color: var(--on-brass);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 1px;
+  }
+  .grille :focus-visible {
+    outline-color: #e9bb66;
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--edge);
+    border: 3px solid transparent;
+    border-radius: 6px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--edge-strong);
+  }
+}
+
+@layer components {
+  .field {
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--edge-strong);
+    border-radius: 3px;
+    background: var(--well);
+    color: var(--ink);
+    width: 100%;
+  }
+  textarea.field {
+    height: auto;
+    padding: 5px 8px;
+    resize: none;
+  }
+  .field::placeholder {
+    color: var(--dim);
+  }
+  .field:focus-visible {
+    outline-offset: -1px;
+  }
+  .field:disabled {
+    opacity: 0.55;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--ruby);
+  }
+
+  /* Pebbled vinyl over the cabinet. */
+  .tolex {
+    position: relative;
+    isolation: isolate;
+    background: var(--tolex);
+  }
+  .tolex::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain);
+    background-image: url("./tolex.svg");
+    background-size: 160px 160px;
+  }
+
+  /* Woven speaker cloth behind everything that shows sound. */
+  .grille {
+    color: var(--chalk);
+    background:
+      repeating-linear-gradient(45deg, var(--thread) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(-45deg, var(--thread) 0 1px, transparent 1px 4px), var(--grille);
+  }
+
+  /* The cord where cloth or panel meets vinyl. */
+  .piping-t {
+    border-top: 2px solid var(--piping);
+    box-shadow: inset 0 1px 0 var(--piping-shade);
+  }
+  .piping-b {
+    border-bottom: 2px solid var(--piping);
+  }
+
+  /* Name on a strip of masking tape. */
+  .tape {
+    background: var(--tape);
+    color: var(--tape-ink);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      calc(100% - 2px) 22%,
+      100% 45%,
+      calc(100% - 2px) 70%,
+      100% 100%,
+      0 100%,
+      2px 74%,
+      0 50%,
+      2px 24%
+    );
+  }
+
+  .value {
+    height: 24px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    text-align: center;
+    font: 500 12px / 22px var(--font-mono);
+    color: var(--ink);
+  }
+  .value:hover {
+    border-color: var(--edge-strong);
+  }
+  .value:focus {
+    background: var(--well);
+    border-color: var(--brass);
+    outline: none;
+  }
+
+  .floating {
+    background: var(--plate);
+    border: 1px solid var(--edge-strong);
+    border-radius: 6px;
+    box-shadow: var(--float);
+    outline: none;
+    transition:
+      opacity 140ms ease-out,
+      transform 140ms ease-out;
+  }
+  .floating[data-starting-style],
+  .floating[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  .floating[data-instant] {
+    transition: none;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes plug {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: this preference beats every component. */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: this preference beats every component. */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: this preference beats every component. */
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sheet-page {
+  display: none;
+}
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    overflow: visible;
+  }
+  body {
+    background: #fff;
+  }
+  body > *:not(.sheet-page) {
+    display: none;
+  }
+  .sheet-page {
+    display: block;
+    color: #000;
+  }
+}
+
+/* Windows contrast themes: the person's own colours, with every state still visible. */
+@media (forced-colors: active) {
+  .tolex::before {
+    display: none;
+  }
+  /* The cloth stays black, because the sound drawn on it only reads on black. */
+  .grille {
+    forced-color-adjust: none;
+    background: #000;
+    color: #fff;
+  }
+  [data-ink] {
+    forced-color-adjust: none;
+  }
+  [aria-pressed="true"],
+  [role="tab"][aria-selected="true"],
+  [role="option"][data-highlighted],
+  [role="menuitem"][data-highlighted],
+  [role="checkbox"][aria-checked="true"] {
+    forced-color-adjust: none;
+    /* biome-ignore lint/complexity/noImportantStyles: the chosen contrast theme beats every component. */
+    background: Highlight !important;
+    /* biome-ignore lint/complexity/noImportantStyles: the chosen contrast theme beats every component. */
+    color: HighlightText !important;
+  }
+  [role="tab"] {
+    border-color: Canvas;
+  }
+}
